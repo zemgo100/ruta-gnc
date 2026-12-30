@@ -1,0 +1,13 @@
+RUTA GNC — paquete PWA
+
+IMPORTANTE: el GPS del navegador requiere un contexto seguro HTTPS (o localhost).
+No funcionará si abrís index.html directamente desde Archivos/una vista previa.
+Publicá TODOS los archivos de esta carpeta en un hosting estático HTTPS (por ejemplo,
+GitHub Pages). Después abrí la URL publicada en Safari, tocá “Iniciar y activar GPS”
+y aceptá el permiso de ubicación. Para instalar: Safari > Compartir > Añadir a pantalla
+de inicio. Tras la primera carga, el service worker guarda la interfaz para uso offline.
+
+Limitación iOS: una PWA no garantiza seguimiento GPS continuo con pantalla bloqueada
+o al pasar a otra app; Safari/iOS puede suspenderla. Mantener Ruta GNC en primer plano
+durante el recorrido. Los datos de viajes se guardan en localStorage del navegador
+y se pueden exportar a CSV. No borres los datos del sitio si querés conservarlos.

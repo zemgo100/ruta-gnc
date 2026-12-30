@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08121c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ruta GNC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Ruta GNC</title>
+<style>
+:root{color-scheme:dark;--bg:#08121c;--panel:#122230;--panel2:#172b3a;--line:#294052;--txt:#f4f8fa;--muted:#94aabb;--mint:#68e2b5;--blue:#81baff;--warn:#ffbd70;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#24445a 0,#0d1b28 44%,#08121c 78%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--txt)}
+main{max-width:560px;margin:auto;padding:calc(17px + env(safe-area-inset-top)) 15px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 17px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.7px}.logo{height:39px;width:39px;border-radius:13px;background:linear-gradient(135deg,#7ceac1,#2ca98c);color:#06221a;display:grid;place-items:center;font-size:22px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:2px}.gps{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#132534;padding:8px 10px;border-radius:99px;color:var(--muted);font-size:10px}.dot{height:7px;width:7px;border-radius:50%;background:#73889a}.gps.on{color:var(--mint)}.gps.on .dot{background:var(--mint);box-shadow:0 0 9px var(--mint)}
+.hero{border:1px solid #355165;border-radius:25px;padding:21px 18px;background:linear-gradient(145deg,#203b4f,#122533 72%);box-shadow:0 16px 42px #0004;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-70px;top:-110px;width:190px;height:190px;border:1px solid #ffffff10;border-radius:50%;box-shadow:0 0 0 25px #ffffff06,0 0 0 50px #ffffff03;pointer-events:none}.herotop{display:flex;justify-content:space-between;color:#afc1ce;font-size:10px;letter-spacing:1.3px;font-weight:750}.live{color:var(--mint)}.speed{text-align:center;font-size:clamp(82px,23vw,112px);font-weight:760;letter-spacing:-7px;line-height:1.05;margin:14px 0 0;font-variant-numeric:tabular-nums}.speedunit{text-align:center;color:#a5b9c7;font-size:11px;letter-spacing:2px}.herobottom{display:flex;justify-content:center;gap:24px;margin-top:17px;color:#9fb2c0;font-size:10px}.herobottom b{color:#f1f7fa;font-size:12px;margin-left:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 0}.tile{background:linear-gradient(145deg,#172a39,#111f2b);border:1px solid var(--line);border-radius:17px;padding:15px}.tilelabel{font-size:10px;color:var(--muted);letter-spacing:1px;font-weight:700}.tilevalue{font-size:26px;font-weight:750;margin-top:9px;font-variant-numeric:tabular-nums}.tilevalue small{font-size:11px;color:var(--muted);font-weight:500}
+.fuel{background:linear-gradient(145deg,#172c39,#101e29);border:1px solid #2d4b58;border-radius:19px;padding:16px}.fuelhead{display:flex;justify-content:space-between}.eyebrow{font-size:9px;color:var(--muted);letter-spacing:1.2px;font-weight:750}.fuelnum{font-size:30px;font-weight:800;margin-top:4px}.fuelnum small{font-size:12px;color:var(--muted)}.range{text-align:right}.range strong{display:block;font-size:20px;margin-top:6px}.track{height:9px;background:#2b414e;border-radius:99px;margin:13px 0 9px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#48c99e,#8be9c2);width:100%;transition:width .2s}.fuelbottom{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.fuelbottom b{color:#e2edf1}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 6px}.btn{border:0;border-radius:14px;padding:15px 9px;font-weight:800;font-size:13px;background:linear-gradient(135deg,#7ceac1,#4bcda2);color:#062219}.btn.secondary{background:#263b4b;border:1px solid #3a5365;color:#f2f7f9}.btn:disabled{opacity:.4}.status{text-align:center;color:var(--muted);font-size:11px;line-height:1.4;min-height:31px;padding:4px 8px}
+.panel{background:#111f2b;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:12px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel h2{font-size:14px;margin:0}.hint{font-size:9px;color:var(--muted)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}.field input{width:100%;min-width:0;background:#091620;border:1px solid #2b4050;border-radius:10px;padding:11px;color:var(--txt);font-size:15px}.field input[readonly]{color:#9eb2bf}.wide{grid-column:1/-1}.apply{width:100%;border:1px solid #385366;border-radius:10px;background:#1e3545;color:#dff8ef;padding:12px;font-weight:750;font-size:12px}
+.notice{font-size:10px;line-height:1.5;color:#90a6b5;margin:10px 2px 0}.trip{padding:12px 0;border-bottom:1px solid #263b49}.trip:last-child{border:0;padding-bottom:0}.triprow{display:flex;justify-content:space-between;gap:10px}.tripdate{font-size:11px;font-weight:750}.tripkm{font-size:16px;color:var(--mint);font-weight:800;white-space:nowrap}.tripmeta{font-size:10px;color:var(--muted);line-height:1.5;margin-top:5px}.tripbuttons{display:flex;gap:7px;margin-top:10px}.mini{border:1px solid #334b5d;background:#1b3040;color:#c6d5de;border-radius:8px;padding:7px 9px;font-size:10px}.empty{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;padding:15px 5px}.foot{font-size:10px;color:#8197a7;line-height:1.5;padding:12px 3px}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="logo">↗</div><div>RUTA GNC<small>COMPUTADORA DE VIAJE</small></div></div><div class="gps" id="gps"><i class="dot"></i><span id="gpsText">GPS SIN ACTIVAR</span></div></header>
+<section class="hero"><div class="herotop"><span>VELOCIDAD ACTUAL</span><span class="live" id="live">● EN ESPERA</span></div><div class="speed" id="speed">0</div><div class="speedunit">KM/H · GPS</div><div class="herobottom"><span>MÁXIMA <b id="maxSpeed">0 km/h</b></span><span>ESTADO <b id="tripState">LISTO</b></span></div></section>
+<section class="stats"><div class="tile"><div class="tilelabel">DISTANCIA</div><div class="tilevalue"><span id="distance">0.00</span> <small>km</small></div></div><div class="tile"><div class="tilelabel">TIEMPO</div><div class="tilevalue" id="elapsed">00:00:00</div></div></section>
+<section class="fuel"><div class="fuelhead"><div><div class="eyebrow">GNC RESTANTE · ESTIMADO</div><div class="fuelnum"><span id="remaining">3.57</span> <small>m³</small></div></div><div class="range"><div class="eyebrow">AUTONOMÍA</div><strong id="range">39.3 km</strong></div></div><div class="track"><div class="fill" id="bar"></div></div><div class="fuelbottom"><span>Consumido <b id="used">0.00 m³</b></span><span>Carga <b id="initial">3.57 m³</b></span></div></section>
+<div class="actions"><button class="btn" id="start">▶ INICIAR Y ACTIVAR GPS</button><button class="btn secondary" id="stop" disabled>■ FINALIZAR VIAJE</button></div><div class="status" id="status">Al iniciar, Safari solicitará permiso de ubicación.</div>
+<section class="panel"><div class="panelhead"><h2>Configuración de GNC</h2><span class="hint">TANQUE VIRTUAL</span></div><div class="fields">
+<div class="field"><label for="fuelInput">Carga inicial (m³)</label><input id="fuelInput" type="number" min=".01" step=".01" value="3.57"></div>
+<div class="field"><label for="effInput">Rendimiento (km/m³)</label><input id="effInput" type="number" min=".1" step=".1" value="11"></div>
+<div class="field"><label for="paidInput">Importe pagado ($)</label><input id="paidInput" type="number" min="0" step="1" value="4000"></div>
+<div class="field"><label for="unitInput">Precio por m³</label><input id="unitInput" readonly></div>
+<div class="wide"><button class="apply" id="apply">APLICAR CARGA NUEVA / REINICIAR TANQUE</button></div>
+</div><p class="notice">El nivel se calcula con distancia GPS ÷ rendimiento. Es una estimación, no una lectura del cilindro.</p></section>
+<section class="panel"><div class="panelhead"><h2>Historial de recorridos</h2><span class="hint" id="count">0 GUARDADOS</span></div><div id="history" class="empty">Tus viajes finalizados aparecerán acá.</div><div class="tripbuttons" id="historyActions" hidden><button class="mini" id="csv">EXPORTAR CSV</button><button class="mini" id="clear">BORRAR HISTORIAL</button></div></section>
+<p class="foot">IMPORTANTE: para que el GPS funcione, esta app debe abrirse desde una dirección HTTPS y tener permiso de ubicación. No funciona con GPS dentro de una vista previa de archivo. En iPhone, iOS puede pausar el GPS al bloquear la pantalla o cambiar de app; mantené Ruta GNC en primer plano durante el viaje.</p>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), SETTINGS='rutaGncSettingsV3', HISTORY='rutaGncHistoryV3';
+const defaults={fuel:3.57,eff:11,paid:4000};
+let cfg;try{cfg={...defaults,...JSON.parse(localStorage.getItem(SETTINGS)||'{}')}}catch{cfg={...defaults}}
+let history=[];try{history=JSON.parse(localStorage.getItem(HISTORY)||'[]');if(!Array.isArray(history))history=[]}catch{history=[]}
+let active=false,watchId=null,started=0,elapsedSaved=0,distance=0,maxSpeed=0,last=null,timer=null,lastFix=0;
+$('fuelInput').value=cfg.fuel;$('effInput').value=cfg.eff;$('paidInput').value=cfg.paid;
+const n=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d;
+const fmt=s=>{s=Math.max(0,Math.floor(s));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+const elapsed=()=>elapsedSaved+(active?(Date.now()-started)/1000:0);
+function persistCfg(){localStorage.setItem(SETTINGS,JSON.stringify(cfg))}
+function persistHistory(){localStorage.setItem(HISTORY,JSON.stringify(history));renderHistory()}
+function update(){let used=distance/cfg.eff,remain=Math.max(0,cfg.fuel-used),unit=cfg.fuel?cfg.paid/cfg.fuel:0;
+$('speed').textContent=$('speed').textContent||'0';$('distance').textContent=distance.toFixed(2);$('elapsed').textContent=fmt(elapsed());$('remaining').textContent=remain.toFixed(2);$('used').textContent=used.toFixed(2)+' m³';$('range').textContent=(remain*cfg.eff).toFixed(1)+' km';$('initial').textContent=cfg.fuel.toFixed(2)+' m³';$('bar').style.width=(cfg.fuel?Math.max(0,remain/cfg.fuel*100):0)+'%';$('bar').style.background=remain<cfg.fuel*.2?'linear-gradient(90deg,#e58d62,#ffc078)':'linear-gradient(90deg,#48c99e,#8be9c2)';$('unitInput').value='$'+unit.toFixed(2);$('maxSpeed').textContent=maxSpeed.toFixed(0)+' km/h'}
+function safeDate(){return new Date().toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderHistory(){$('count').textContent=history.length+' GUARDADO'+(history.length===1?'':'S');$('historyActions').hidden=!history.length;if(!history.length){$('history').className='empty';$('history').textContent='Tus viajes finalizados aparecerán acá.';return}
+$('history').className='';$('history').innerHTML=history.slice().reverse().map(t=>`<article class="trip"><div class="triprow"><div class="tripdate">${esc(t.date)}</div><div class="tripkm">${t.km.toFixed(2)} km</div></div><div class="tripmeta">${t.duration} · ${t.gas.toFixed(2)} m³ · $${Math.round(t.cost).toLocaleString('es-AR')} estimados · Máx. ${t.max.toFixed(0)} km/h</div></article>`).join('')}
+function fail(msg){$('status').textContent=msg}
+function stopGps(){if(watchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watchId)}watchId=null;if(timer)clearInterval(timer);timer=null}
+function finish(){if(!active)return;elapsedSaved=elapsed();active=false;stopGps();const gas=distance/cfg.eff,cost=gas*(cfg.fuel?cfg.paid/cfg.fuel:0);
+if(distance>0||elapsedSaved>0){history.push({date:safeDate(),km:distance,duration:fmt(elapsedSaved),seconds:Math.floor(elapsedSaved),gas,cost,max:maxSpeed,eff:cfg.eff});persistHistory()}
+$('start').disabled=false;$('stop').disabled=true;$('gps').classList.remove('on');$('gpsText').textContent='GPS DETENIDO';$('live').textContent='● VIAJE GUARDADO';$('tripState').textContent='FINALIZADO';$('speed').textContent='0';fail('Recorrido finalizado y guardado en este dispositivo.');update()}
+function onPosition(pos){if(!active)return;const c=pos.coords,now=Date.now();if(c.accuracy>100){fail('Señal GPS imprecisa ('+Math.round(c.accuracy)+' m). Esperando mejor ubicación…');return}
+let sp=c.speed==null?0:Math.max(0,c.speed*3.6);$('speed').textContent=Math.round(sp);maxSpeed=Math.max(maxSpeed,sp);
+if(last){const rad=x=>x*Math.PI/180,R=6371000,dlat=rad(c.latitude-last.lat),dlon=rad(c.longitude-last.lon),a=Math.sin(dlat/2)**2+Math.cos(rad(last.lat))*Math.cos(rad(c.latitude))*Math.sin(dlon/2)**2,meters=2*R*Math.asin(Math.sqrt(a));
+// Reject GPS jumps and tiny stationary drift. Accumulate only plausible fixes.
+const dt=(now-last.time)/1000,plausible=meters>=4&&meters<Math.max(120,Math.max(sp,last.speed)*dt/3.6+35);
+if(plausible)distance+=meters/1000;
+}
+last={lat:c.latitude,lon:c.longitude,time:now,speed:sp};lastFix=now;$('gps').classList.add('on');$('gpsText').textContent='GPS ACTIVO';$('live').textContent='● REGISTRANDO';$('status').textContent='Ubicación recibida · precisión ±'+Math.round(c.accuracy)+' m';update()}
+function onError(err){const msgs={1:'Permiso denegado. En Safari: Ajustes > Privacidad y seguridad > Localización, habilitá Safari y volvé a intentar.',2:'No se pudo determinar tu ubicación. Probá al aire libre con Ubicación activada.',3:'El GPS tardó demasiado. Tocá iniciar para volver a intentar.'};$('gps').classList.remove('on');$('gpsText').textContent='GPS CON ERROR';fail(msgs[err.code]||'Error de GPS: '+err.message);$('live').textContent='● SIN SEÑAL'}
+function start(){if(active)return;
+if(!window.isSecureContext){fail('GPS bloqueado: abriste un archivo o una dirección sin HTTPS. Publicá esta app en HTTPS; después Safari pedirá permiso.');return}
+if(!navigator.geolocation){fail('Este navegador no ofrece geolocalización. Abrí la app en Safari.');return}
+if(!cfg.fuel||!cfg.eff){fail('Configurá carga y rendimiento válidos antes de iniciar.');return}
+distance=0;maxSpeed=0;last=null;elapsedSaved=0;started=Date.now();active=true;$('start').disabled=true;$('stop').disabled=false;$('gpsText').textContent='SOLICITANDO PERMISO';$('live').textContent='● CONECTANDO GPS';$('tripState').textContent='EN CURSO';fail('Aceptá “Permitir” cuando Safari pregunte por tu ubicación.');update();
+try{watchId=navigator.geolocation.watchPosition(onPosition,onError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});timer=setInterval(()=>{update();if(lastFix&&Date.now()-lastFix>15000&&active)fail('Sin actualización GPS hace más de 15 s. Revisá señal y permisos.');},500)}catch(e){active=false;$('start').disabled=false;$('stop').disabled=true;fail('No se pudo iniciar GPS: '+e.message)}}
+$('start').addEventListener('click',start);$('stop').addEventListener('click',finish);
+$('apply').addEventListener('click',()=>{if(active){fail('Finalizá el viaje antes de cambiar la carga.');return}const f=n($('fuelInput').value,-1),e=n($('effInput').value,-1),p=n($('paidInput').value,-1);if(f<=0||e<=0||p<0){fail('Ingresá carga y rendimiento mayores que cero, e importe no negativo.');return}cfg={fuel:f,eff:e,paid:p};persistCfg();distance=0;maxSpeed=0;elapsedSaved=0;$('speed').textContent='0';$('tripState').textContent='LISTO';$('live').textContent='● EN ESPERA';fail('Nueva carga aplicada. Tanque virtual reiniciado.');update()});
+$('clear').addEventListener('click',()=>{if(confirm('¿Borrar permanentemente el historial de este dispositivo?')){history=[];persistHistory()}});
+$('csv').addEventListener('click',()=>{const rows=[['Fecha','Distancia km','Duracion','GNC m3','Costo estimado ARS','Velocidad maxima kmh'],...history.map(t=>[t.date,t.km.toFixed(2),t.duration,t.gas.toFixed(2),t.cost.toFixed(0),t.max.toFixed(0)])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ruta-gnc-historial.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+window.addEventListener('pagehide',()=>{if(active){elapsedSaved=elapsed();stopGps();active=false;/* Do not save an incomplete trip as completed. */}});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+update();renderHistory();
+})();
+</script></body></html>
